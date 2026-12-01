@@ -23,6 +23,7 @@ CONTRACT = {
     "service_map": ("edges", ["from", "to", "integration_tests"], [], []),
     "slo_alerts": ("slos", ["name", "window_days", "burn_rate"], [], []),
     "pr": ("checks", ["name", "conclusion"], [], ["number", "files"]),
+    "outcomes": ("events", ["id", "at", "cards", "ref"], ["at"], []),
 }
 MAX_PROBLEMS = 3
 

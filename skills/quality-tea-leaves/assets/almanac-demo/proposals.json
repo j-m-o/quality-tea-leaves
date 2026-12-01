@@ -1,0 +1,49 @@
+{
+  "proposer": "AI proposer (Claude), reading the training weeks only",
+  "proposals": [
+    {
+      "id": 1,
+      "card": "flaky_tower",
+      "change": {
+        "threshold": {
+          "from": 3,
+          "to": 5
+        }
+      },
+      "why": "The tower trembled 16 times and only 6 storms followed. Most false alarms sat between 3% and 5%; teams have learned to ignore it."
+    },
+    {
+      "id": 2,
+      "card": "hanged_man",
+      "change": {
+        "threshold": {
+          "from": 0,
+          "to": 1
+        }
+      },
+      "why": "Allow one suspended journey before warning. Two of its five warnings were false alarms, both with a single journey hanging."
+    },
+    {
+      "id": 3,
+      "card": "hermit",
+      "change": {
+        "threshold": {
+          "from": 20,
+          "to": 30
+        }
+      },
+      "why": "Every false alarm I can see sat between 20% and 30% untested borders; every warning that came true was above 30%."
+    },
+    {
+      "id": 4,
+      "card": "moon",
+      "change": {
+        "threshold": {
+          "from": 25,
+          "to": 15
+        }
+      },
+      "why": "Both storms it slept through arrived while 15% to 25% of incidents were found by customers first."
+    }
+  ]
+}

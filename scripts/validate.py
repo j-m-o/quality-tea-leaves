@@ -43,6 +43,17 @@ for c in deck["cards"]:
         if not c.get("prophecy", {}).get(state) or not c.get("omen", {}).get(state):
             errors.append(f"deck.json: {c.get('id')} missing {state} prophecy or omen")
 
+alm = deck.get("almanac", {})
+for key in ("window_days", "holdout_weeks", "min_graded", "noisy_below", "quiet_above", "clouded_above", "max_proposals"):
+    if key not in alm:
+        errors.append(f"deck.json: almanac settings missing {key}")
+for c in deck["cards"]:
+    a = c.get("almanac")
+    if not isinstance(a, dict) or not {"graded", "guardian", "came_true_when"} <= set(a):
+        errors.append(f"deck.json: {c.get('id')} needs almanac graded, guardian and came_true_when")
+    elif a["guardian"] and not a["graded"]:
+        errors.append(f"deck.json: {c.get('id')} is a guardian but not graded")
+
 for path in ROOT.rglob("*"):
     if not path.is_file() or ".git" in path.parts or "dist" in path.parts or path.suffix not in TEXT:
         continue

@@ -10,6 +10,7 @@ Usage:
   python tealeaves.py demo-pr [--out DIR]
   python tealeaves.py read --data DIR [--out DIR] [--as-of 2026-11-10T00:00:00Z]
   python tealeaves.py pr --data DIR --pr pr.json [--out DIR]
+  Add --deck PATH to read with a deck promoted from the Almanac.
 
 Quality Tea Leaves, created by Jessica Mosley | LinkedIn: https://www.linkedin.com/in/jessmosley/ | GitHub: https://github.com/j-m-o/
 """
@@ -40,8 +41,9 @@ def parse_ts(value):
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
-def load_deck():
-    return json.loads(DECK_PATH.read_text())
+def load_deck(path=None):
+    """The bundled deck, or a deck a human promoted from the Almanac (--deck)."""
+    return json.loads(Path(path or DECK_PATH).read_text())
 
 
 def load_sources(data_dir, extra=None):
@@ -109,13 +111,16 @@ def judge(card, current, previous, sample, evidence):
     def strength(value):
         return value / threshold if threshold else float(value)
 
+    # The raw measurement is kept so the Almanac can replay this reading under other thresholds.
+    measured = {"value": round(float(current), 4), "previous": None if previous is None else round(float(previous), 4),
+                "sample": sample, "threshold": threshold}
     if current > threshold:
         s = strength(current)
-        return {"state": "upright", "strength": round(s, 3), "confidence": confidence(sample, min_sample, s), "evidence": evidence}
+        return {"state": "upright", "strength": round(s, 3), "confidence": confidence(sample, min_sample, s), "evidence": evidence, "measured": measured}
     if previous is not None and previous > threshold:
         s = strength(previous)
-        return {"state": "reversed", "strength": round(s, 3), "confidence": confidence(sample, min_sample, s), "evidence": evidence}
-    return {"state": "quiet", "strength": 0.0, "confidence": None, "evidence": evidence}
+        return {"state": "reversed", "strength": round(s, 3), "confidence": confidence(sample, min_sample, s), "evidence": evidence, "measured": measured}
+    return {"state": "quiet", "strength": 0.0, "confidence": None, "evidence": evidence, "measured": measured}
 
 
 def fmt(value, unit):
@@ -401,8 +406,8 @@ def summary_line(deck, cards, spread):
     return f"In the past, {parts[0]}; in the present, {parts[1]}; and for the next release, {parts[2]}."
 
 
-def read(data_dir, as_of=None, pr_path=None):
-    deck = load_deck()
+def read(data_dir, as_of=None, pr_path=None, deck_path=None):
+    deck = load_deck(deck_path)
     pr_mode = pr_path is not None
     sources, problems = load_sources(data_dir, {"pr": Path(pr_path)} if pr_mode else None)
     if pr_mode and "pr" not in sources:
@@ -448,6 +453,8 @@ def main(argv=None):
     pr.add_argument("--as-of", default=None)
     dpr = sub.add_parser("demo-pr", help="Read the bundled fictional pull request")
     dpr.add_argument("--out", default="reading")
+    for p in (demo, rd, pr, dpr):
+        p.add_argument("--deck", default=None, help="Deck file to read with (default: the bundled deck)")
     args = parser.parse_args(argv)
 
     data_dir = DEMO_DIR if args.cmd in ("demo", "demo-pr") else Path(args.data)
@@ -455,11 +462,11 @@ def main(argv=None):
         print(f"Data folder not found: {data_dir}", file=sys.stderr)
         return 2
     pr_path = {"pr": getattr(args, "pr", None), "demo-pr": DEMO_DIR / "demo_pr.json"}.get(args.cmd)
-    reading = read(data_dir, getattr(args, "as_of", None), pr_path)
+    reading = read(data_dir, getattr(args, "as_of", None), pr_path, args.deck)
 
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import render  # local module, no third-party dependencies
-    out = render.write_all(reading, load_deck(), Path(args.out))
+    out = render.write_all(reading, load_deck(args.deck), Path(args.out))
     print(render.console(reading))
     print(f"\nWrote {', '.join(str(p) for p in out)}")
     return 0

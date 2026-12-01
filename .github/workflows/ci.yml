@@ -26,6 +26,10 @@ jobs:
         run: python skills/quality-tea-leaves/scripts/tealeaves.py demo --out reading
       - name: Demo PR reading
         run: python skills/quality-tea-leaves/scripts/tealeaves.py demo-pr --out reading-pr
+      - name: Almanac demo (grade, judge, ledger)
+        run: |
+          python skills/quality-tea-leaves/scripts/almanac.py demo --out almanac
+          python skills/quality-tea-leaves/scripts/almanac.py verify --ledger almanac/ledger.jsonl
       - name: Build skill zip
         run: python scripts/build.py
       - uses: actions/upload-artifact@v4
@@ -35,3 +39,4 @@ jobs:
             dist/quality-tea-leaves.zip
             reading/
             reading-pr/
+            almanac/

@@ -1,6 +1,6 @@
 {
   "deck": "Quality Tea Leaves",
-  "deck_version": "1.1.0",
+  "deck_version": "1.2.0",
   "subject": "checkout-platform (fictional)",
   "release": "4.3",
   "as_of": "2026-11-10T00:00:00Z",
@@ -100,6 +100,12 @@
         "Window: 14 days",
         "Untested file: src/cart/legacy_tax.py"
       ],
+      "measured": {
+        "value": 6.0,
+        "previous": 4.4444,
+        "sample": 50,
+        "threshold": 10
+      },
       "missing": [],
       "prophecy": null
     },
@@ -124,6 +130,12 @@
         "Window: 14 days",
         "Example: PR #4179 (admin_override)"
       ],
+      "measured": {
+        "value": 1.0,
+        "previous": 0.0,
+        "sample": 50,
+        "threshold": 0
+      },
       "missing": [],
       "prophecy": "The throne's law was broken in the night. A merge passed the gates without the guards' blessing."
     },
@@ -170,6 +182,12 @@
         "Threshold: 20%",
         "Example: payments to notifications"
       ],
+      "measured": {
+        "value": 8.3333,
+        "previous": null,
+        "sample": 12,
+        "threshold": 20
+      },
       "missing": [],
       "prophecy": null
     },
@@ -194,6 +212,12 @@
         "Window: 14 days, 312 runs",
         "Example: e2e_guest_checkout_card"
       ],
+      "measured": {
+        "value": 2.0,
+        "previous": null,
+        "sample": 312,
+        "threshold": 0
+      },
       "missing": [],
       "prophecy": "The journeys hang suspended. Critical paths dangle in quarantine, and no one walks them to the end."
     },
@@ -218,6 +242,12 @@
         "Budget left: 64% (was 9%)",
         "Window: 28 days"
       ],
+      "measured": {
+        "value": 0.8,
+        "previous": 3.1,
+        "sample": 28,
+        "threshold": 1.0
+      },
       "missing": [],
       "prophecy": "The reaper turns from the gate. What was dying draws breath again; guard the remedies that stayed his hand."
     },
@@ -242,6 +272,12 @@
         "Tests affected: 41 of 1,204",
         "Window: 14 days, 312 runs"
       ],
+      "measured": {
+        "value": 7.6923,
+        "previous": 2.069,
+        "sample": 312,
+        "threshold": 3
+      },
       "missing": [],
       "prophecy": "The tower trembles at its root. Its stones fail without cause, and every green banner flown above them is a lie."
     },
@@ -289,6 +325,12 @@
         "Threshold: 25%",
         "Window: 28 days"
       ],
+      "measured": {
+        "value": 22.2222,
+        "previous": 37.5,
+        "sample": 9,
+        "threshold": 25
+      },
       "missing": [],
       "prophecy": "The moonlight sharpens. Your alarms now find trouble before your customers must."
     },
@@ -312,6 +354,12 @@
         "Threshold: 20%",
         "Oldest: ACT-16, 18 days late"
       ],
+      "measured": {
+        "value": 30.0,
+        "previous": null,
+        "sample": 20,
+        "threshold": 20
+      },
       "missing": [],
       "prophecy": "The trumpet sounds, and the lessons go unanswered. Vows made after the fall lie overdue."
     }

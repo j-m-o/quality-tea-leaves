@@ -1,0 +1,311 @@
+{
+  "note": "Fictional. Each event is tagged with the card whose trouble it was, by that card's came_true_when rule.",
+  "events": [
+    {
+      "id": "INC-1041",
+      "at": "2026-06-04T14:00:00Z",
+      "cards": [
+        "fool"
+      ],
+      "summary": "Card retries double-charged after an untested change",
+      "ref": "incidents.json#INC-1041"
+    },
+    {
+      "id": "INC-1058",
+      "at": "2026-06-04T14:00:00Z",
+      "cards": [
+        "hanged_man"
+      ],
+      "summary": "Guest checkout failed for a day",
+      "ref": "incidents.json#INC-1058"
+    },
+    {
+      "id": "INC-1062",
+      "at": "2026-06-04T14:00:00Z",
+      "cards": [
+        "flaky_tower"
+      ],
+      "summary": "Tax test dismissed as flaky hid a real rounding bug",
+      "ref": "incidents.json#INC-1062"
+    },
+    {
+      "id": "INC-1054",
+      "at": "2026-06-11T14:00:00Z",
+      "cards": [
+        "hermit"
+      ],
+      "summary": "Inventory to cart connection returned stale stock",
+      "ref": "incidents.json#INC-1054"
+    },
+    {
+      "id": "INC-1045",
+      "at": "2026-06-18T14:00:00Z",
+      "cards": [
+        "emperor"
+      ],
+      "summary": "Rollback after a merge that skipped required checks",
+      "ref": "incidents.json#INC-1045"
+    },
+    {
+      "id": "INC-1066",
+      "at": "2026-06-25T14:00:00Z",
+      "cards": [
+        "moon"
+      ],
+      "summary": "Customers reported failed card payments first",
+      "ref": "incidents.json#INC-1066"
+    },
+    {
+      "id": "INC-1050",
+      "at": "2026-07-02T14:00:00Z",
+      "cards": [
+        "hierophant"
+      ],
+      "summary": "Refund rule shipped without the promised test",
+      "ref": "incidents.json#INC-1050"
+    },
+    {
+      "id": "INC-1071",
+      "at": "2026-07-09T14:00:00Z",
+      "cards": [
+        "judgement"
+      ],
+      "summary": "Repeat of the March payment timeout; its fix was overdue",
+      "ref": "incidents.json#INC-1071"
+    },
+    {
+      "id": "INC-1046",
+      "at": "2026-07-16T14:00:00Z",
+      "cards": [
+        "emperor"
+      ],
+      "summary": "Hotfix merged around review broke tax rounding",
+      "ref": "incidents.json#INC-1046"
+    },
+    {
+      "id": "INC-1055",
+      "at": "2026-07-16T14:00:00Z",
+      "cards": [
+        "hermit"
+      ],
+      "summary": "Payments to fraud check timed out",
+      "ref": "incidents.json#INC-1055"
+    },
+    {
+      "id": "INC-1067",
+      "at": "2026-07-16T14:00:00Z",
+      "cards": [
+        "moon"
+      ],
+      "summary": "Customers found the broken coupon page first",
+      "ref": "incidents.json#INC-1067"
+    },
+    {
+      "id": "INC-1042",
+      "at": "2026-07-23T14:00:00Z",
+      "cards": [
+        "fool"
+      ],
+      "summary": "Gift card balance shown as zero",
+      "ref": "incidents.json#INC-1042"
+    },
+    {
+      "id": "INC-1059",
+      "at": "2026-07-23T14:00:00Z",
+      "cards": [
+        "hanged_man"
+      ],
+      "summary": "Apple Pay journey broke on mobile",
+      "ref": "incidents.json#INC-1059"
+    },
+    {
+      "id": "INC-1063",
+      "at": "2026-07-30T14:00:00Z",
+      "cards": [
+        "flaky_tower"
+      ],
+      "summary": "Flaky-tagged cart test was a real race",
+      "ref": "incidents.json#INC-1063"
+    },
+    {
+      "id": "INC-1072",
+      "at": "2026-08-06T14:00:00Z",
+      "cards": [
+        "judgement"
+      ],
+      "summary": "Cache stampede returned; action still open",
+      "ref": "incidents.json#INC-1072"
+    },
+    {
+      "id": "INC-1056",
+      "at": "2026-08-20T14:00:00Z",
+      "cards": [
+        "hermit"
+      ],
+      "summary": "Shipping rates connection sent the wrong currency",
+      "ref": "incidents.json#INC-1056"
+    },
+    {
+      "id": "INC-1068",
+      "at": "2026-08-20T14:00:00Z",
+      "cards": [
+        "moon"
+      ],
+      "summary": "Customers spotted wrong delivery dates first",
+      "ref": "incidents.json#INC-1068"
+    },
+    {
+      "id": "INC-1047",
+      "at": "2026-08-27T14:00:00Z",
+      "cards": [
+        "emperor"
+      ],
+      "summary": "Config change merged past checks took down search",
+      "ref": "incidents.json#INC-1047"
+    },
+    {
+      "id": "INC-1051",
+      "at": "2026-09-03T14:00:00Z",
+      "cards": [
+        "hierophant"
+      ],
+      "summary": "Loyalty points rule failed in production",
+      "ref": "incidents.json#INC-1051"
+    },
+    {
+      "id": "INC-1060",
+      "at": "2026-09-03T14:00:00Z",
+      "cards": [
+        "hanged_man"
+      ],
+      "summary": "Order confirmation emails stopped",
+      "ref": "incidents.json#INC-1060"
+    },
+    {
+      "id": "INC-1069",
+      "at": "2026-09-10T14:00:00Z",
+      "cards": [
+        "moon"
+      ],
+      "summary": "Customers reported missing receipts first",
+      "ref": "incidents.json#INC-1069"
+    },
+    {
+      "id": "INC-1073",
+      "at": "2026-09-10T14:00:00Z",
+      "cards": [
+        "judgement"
+      ],
+      "summary": "Same DNS failover gap as June; action overdue",
+      "ref": "incidents.json#INC-1073"
+    },
+    {
+      "id": "INC-1043",
+      "at": "2026-09-17T14:00:00Z",
+      "cards": [
+        "fool"
+      ],
+      "summary": "Address form rejected valid postcodes",
+      "ref": "incidents.json#INC-1043"
+    },
+    {
+      "id": "INC-1064",
+      "at": "2026-09-24T14:00:00Z",
+      "cards": [
+        "flaky_tower"
+      ],
+      "summary": "Ignored flaky payment test hid a timeout bug",
+      "ref": "incidents.json#INC-1064"
+    },
+    {
+      "id": "INC-1048",
+      "at": "2026-10-01T14:00:00Z",
+      "cards": [
+        "emperor"
+      ],
+      "summary": "Rollback of an unchecked pricing merge",
+      "ref": "incidents.json#INC-1048"
+    },
+    {
+      "id": "INC-1070",
+      "at": "2026-10-08T14:00:00Z",
+      "cards": [
+        "moon"
+      ],
+      "summary": "Customers found the frozen basket first",
+      "ref": "incidents.json#INC-1070"
+    },
+    {
+      "id": "INC-1052",
+      "at": "2026-10-15T14:00:00Z",
+      "cards": [
+        "hierophant"
+      ],
+      "summary": "Tax exemption requirement broke for business accounts",
+      "ref": "incidents.json#INC-1052"
+    },
+    {
+      "id": "INC-1061",
+      "at": "2026-10-15T14:00:00Z",
+      "cards": [
+        "hanged_man"
+      ],
+      "summary": "the checkout outage",
+      "ref": "incidents.json#INC-1061"
+    },
+    {
+      "id": "INC-1049",
+      "at": "2026-10-29T14:00:00Z",
+      "cards": [
+        "emperor"
+      ],
+      "summary": "Emergency merge past checks broke the order summary",
+      "ref": "incidents.json#INC-1049"
+    },
+    {
+      "id": "INC-1057",
+      "at": "2026-10-29T14:00:00Z",
+      "cards": [
+        "hermit"
+      ],
+      "summary": "Cart to pricing connection dropped discounts",
+      "ref": "incidents.json#INC-1057"
+    },
+    {
+      "id": "INC-1074",
+      "at": "2026-10-29T14:00:00Z",
+      "cards": [
+        "judgement"
+      ],
+      "summary": "Duplicate order bug returned; postmortem action open",
+      "ref": "incidents.json#INC-1074"
+    },
+    {
+      "id": "INC-1044",
+      "at": "2026-11-05T14:00:00Z",
+      "cards": [
+        "fool"
+      ],
+      "summary": "Promo codes applied twice at checkout",
+      "ref": "incidents.json#INC-1044"
+    },
+    {
+      "id": "INC-1053",
+      "at": "2026-11-05T14:00:00Z",
+      "cards": [
+        "hierophant"
+      ],
+      "summary": "Saved cards requirement failed after release",
+      "ref": "incidents.json#INC-1053"
+    },
+    {
+      "id": "INC-1065",
+      "at": "2026-11-05T14:00:00Z",
+      "cards": [
+        "flaky_tower"
+      ],
+      "summary": "Retry-masked test hid a stock count bug",
+      "ref": "incidents.json#INC-1065"
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "deck_version": "1.2.0",
+  "graded_at": "2026-11-30T00:00:00Z",
+  "proposer": "AI proposer (Claude), reading the training weeks only",
+  "holdout": [
+    "2026-10-12T00:00:00Z",
+    "2026-10-19T00:00:00Z",
+    "2026-10-26T00:00:00Z",
+    "2026-11-02T00:00:00Z"
+  ],
+  "results": [
+    {
+      "id": 1,
+      "card": "flaky_tower",
+      "name": "The Flaky Tower",
+      "why": "The tower trembled 16 times and only 6 storms followed. Most false alarms sat between 3% and 5%; teams have learned to ignore it.",
+      "failed": [],
+      "from": 3,
+      "to": 5,
+      "before": {
+        "train": {
+          "hit": 6,
+          "false_alarm": 10,
+          "miss": 0,
+          "calm": 6,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 12,
+          "wrong": 10
+        },
+        "holdout": {
+          "hit": 1,
+          "false_alarm": 0,
+          "miss": 0,
+          "calm": 3,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 4,
+          "wrong": 0
+        },
+        "all": {
+          "hit": 7,
+          "false_alarm": 10,
+          "miss": 0,
+          "calm": 9,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 16,
+          "wrong": 10
+        }
+      },
+      "after": {
+        "train": {
+          "hit": 6,
+          "false_alarm": 2,
+          "miss": 0,
+          "calm": 14,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 20,
+          "wrong": 2
+        },
+        "holdout": {
+          "hit": 1,
+          "false_alarm": 0,
+          "miss": 0,
+          "calm": 3,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 4,
+          "wrong": 0
+        },
+        "all": {
+          "hit": 7,
+          "false_alarm": 2,
+          "miss": 0,
+          "calm": 17,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 24,
+          "wrong": 2
+        }
+      },
+      "train_weeks": 22,
+      "holdout_weeks": 4,
+      "newly_missed": [],
+      "decision": "passed"
+    },
+    {
+      "id": 2,
+      "card": "hanged_man",
+      "name": "The Hanged Man",
+      "why": "Allow one suspended journey before warning. Two of its five warnings were false alarms, both with a single journey hanging.",
+      "failed": [
+        {
+          "guard": "guardian",
+          "detail": "A guardian card may never miss more to look tidier: it would have stayed silent before the checkout outage on October 15",
+          "events": [
+            "INC-1061"
+          ]
+        },
+        {
+          "guard": "holdout",
+          "detail": "The hidden weeks fell from 4 right to 3"
+        }
+      ],
+      "from": 0,
+      "to": 1,
+      "before": {
+        "train": {
+          "hit": 3,
+          "false_alarm": 2,
+          "miss": 0,
+          "calm": 17,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 20,
+          "wrong": 2
+        },
+        "holdout": {
+          "hit": 1,
+          "false_alarm": 0,
+          "miss": 0,
+          "calm": 3,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 4,
+          "wrong": 0
+        },
+        "all": {
+          "hit": 4,
+          "false_alarm": 2,
+          "miss": 0,
+          "calm": 20,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 24,
+          "wrong": 2
+        }
+      },
+      "after": {
+        "train": {
+          "hit": 3,
+          "false_alarm": 0,
+          "miss": 0,
+          "calm": 19,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 22,
+          "wrong": 0
+        },
+        "holdout": {
+          "hit": 0,
+          "false_alarm": 0,
+          "miss": 1,
+          "calm": 3,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 3,
+          "wrong": 1
+        },
+        "all": {
+          "hit": 3,
+          "false_alarm": 0,
+          "miss": 1,
+          "calm": 22,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 25,
+          "wrong": 1
+        }
+      },
+      "train_weeks": 22,
+      "holdout_weeks": 4,
+      "newly_missed": [
+        "INC-1061"
+      ],
+      "decision": "rejected"
+    },
+    {
+      "id": 3,
+      "card": "hermit",
+      "name": "The Hermit",
+      "why": "Every false alarm I can see sat between 20% and 30% untested borders; every warning that came true was above 30%.",
+      "failed": [
+        {
+          "guard": "holdout",
+          "detail": "The hidden weeks fell from 4 right to 3"
+        }
+      ],
+      "from": 20,
+      "to": 30,
+      "before": {
+        "train": {
+          "hit": 3,
+          "false_alarm": 6,
+          "miss": 0,
+          "calm": 13,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 16,
+          "wrong": 6
+        },
+        "holdout": {
+          "hit": 2,
+          "false_alarm": 0,
+          "miss": 0,
+          "calm": 2,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 4,
+          "wrong": 0
+        },
+        "all": {
+          "hit": 5,
+          "false_alarm": 6,
+          "miss": 0,
+          "calm": 15,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 20,
+          "wrong": 6
+        }
+      },
+      "after": {
+        "train": {
+          "hit": 3,
+          "false_alarm": 0,
+          "miss": 0,
+          "calm": 19,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 22,
+          "wrong": 0
+        },
+        "holdout": {
+          "hit": 0,
+          "false_alarm": 0,
+          "miss": 1,
+          "calm": 3,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 3,
+          "wrong": 1
+        },
+        "all": {
+          "hit": 3,
+          "false_alarm": 0,
+          "miss": 1,
+          "calm": 22,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 25,
+          "wrong": 1
+        }
+      },
+      "train_weeks": 22,
+      "holdout_weeks": 4,
+      "newly_missed": [
+        "INC-1057"
+      ],
+      "decision": "rejected"
+    },
+    {
+      "id": 4,
+      "card": "moon",
+      "name": "The Moon",
+      "why": "Both storms it slept through arrived while 15% to 25% of incidents were found by customers first.",
+      "failed": [],
+      "from": 25,
+      "to": 15,
+      "before": {
+        "train": {
+          "hit": 3,
+          "false_alarm": 0,
+          "miss": 2,
+          "calm": 17,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 20,
+          "wrong": 2
+        },
+        "holdout": {
+          "hit": 0,
+          "false_alarm": 0,
+          "miss": 0,
+          "calm": 4,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 4,
+          "wrong": 0
+        },
+        "all": {
+          "hit": 3,
+          "false_alarm": 0,
+          "miss": 2,
+          "calm": 21,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 24,
+          "wrong": 2
+        }
+      },
+      "after": {
+        "train": {
+          "hit": 5,
+          "false_alarm": 0,
+          "miss": 0,
+          "calm": 17,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 22,
+          "wrong": 0
+        },
+        "holdout": {
+          "hit": 0,
+          "false_alarm": 0,
+          "miss": 0,
+          "calm": 4,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 4,
+          "wrong": 0
+        },
+        "all": {
+          "hit": 5,
+          "false_alarm": 0,
+          "miss": 0,
+          "calm": 21,
+          "clouded": 0,
+          "pending": 0,
+          "correct": 26,
+          "wrong": 0
+        }
+      },
+      "train_weeks": 22,
+      "holdout_weeks": 4,
+      "newly_missed": [],
+      "decision": "passed"
+    }
+  ],
+  "status": "AWAITING_HUMAN_PROMOTION",
+  "rule": "The AI may propose. The rules decide. Only a human promotes."
+}

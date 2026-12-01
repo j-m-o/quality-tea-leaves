@@ -91,3 +91,29 @@ A file is covered if any test exercises it. Files missing from the map count as 
 ```
 
 `alerts` is read in v1.1 by The Devil (silenced alerts).
+
+## The Almanac
+
+These two files live outside the data folder. They build up over time.
+
+### almanac.json
+
+Written by `almanac.py record`. Do not write it by hand.
+
+```json
+{"almanac": "Quality Tea Leaves", "subject": "checkout-platform",
+ "readings": [{"as_of": "2026-11-02T00:00:00Z", "deck_version": "1.2.0",
+   "cards": {"flaky_tower": {"state": "upright", "value": 6.2, "previous": 3.6, "sample": 120, "threshold": 3},
+             "hierophant": {"state": "clouded", "missing": ["Services reporting: 2 of 9 (need 5)"]}}}]}
+```
+
+### outcomes.json
+
+Written by an agent from incidents, bugs and rollbacks, following `references/almanac.md`. Checked by `check_data.py` before grading.
+
+```json
+{"events": [{"id": "INC-1074", "at": "2026-10-15T14:00:00Z", "cards": ["hanged_man"],
+  "summary": "Checkout outage", "ref": "incidents.json#INC-1074"}]}
+```
+
+`cards` lists every card whose `came_true_when` rule the event meets. `ref` points to the source record. Summaries describe systems, never people.

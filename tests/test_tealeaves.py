@@ -241,7 +241,7 @@ class PullRequestMode(unittest.TestCase):
 class DataContract(unittest.TestCase):
     def test_demo_data_passes(self):
         for name in check_data.CONTRACT:
-            path = DEMO / ("demo_pr.json" if name == "pr" else f"{name}.json")
+            path = {"pr": DEMO / "demo_pr.json", "outcomes": DEMO.parent / "almanac-demo" / "outcomes.json"}.get(name, DEMO / f"{name}.json")
             with self.subTest(source=name):
                 self.assertEqual(check_data.check(name, json.loads(path.read_text())), [])
 

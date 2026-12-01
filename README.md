@@ -73,6 +73,27 @@ Full workflow with permissions: [`examples/tea-leaves-pr.yml`](examples/tea-leav
 
 **One reading, two views.** The PR comment is compact text for reviewers (comments cannot show the SVG cards). In [Claude](https://claude.ai), the same reading is published as an artifact with the full visual spread. In CI, the HTML reading is attached to the workflow run and linked from the comment. All three come from the same `reading.json`, so they never disagree.
 
+## The leaves grade themselves
+
+A fortune teller that is never checked is still guessing. So Tea Leaves keeps an **Almanac**: every weekly reading is saved with its raw measurements, and weeks later real outcomes (incidents, escaped bugs, rollbacks) show which warnings came true.
+
+<p align="center"><img src="docs/almanac/almanac.png" width="860" alt="The Almanac: each card's warnings that came true, false alarms, misses and clouded weeks over 26 weeks"></p>
+
+Then the deck retunes itself, the safe way. An AI proposes threshold changes from the weeks it is allowed to see. The rules replay the whole history and judge each proposal against four guards: no regressions, hidden holdout weeks the proposer never saw, guardian cards that may never miss more, and a real gain. Only a human promotes a passing change into a new deck, and an append-only, hash-chained ledger records why.
+
+<p align="center"><img src="docs/almanac/retune.png" width="860" alt="Four proposals judged: two passed and await a human, one rejected for making a guardian card blind, one rejected by the hidden weeks"></p>
+
+```bash
+python skills/quality-tea-leaves/scripts/almanac.py demo --out almanac
+```
+
+In the bundled 26 weeks, two proposals pass and two are refused:
+
+- **The Hanged Man** proposal scores better and still fails. It would have stayed silent before a checkout outage, and a guardian card may never miss more to look tidier.
+- **The Hermit** proposal is perfect on every week the proposer could see. The four hidden weeks expose it as overfit.
+
+Same guards as [AI Assurance Loop](https://github.com/j-m-o/ai-assurance-loop), applied to a deck of tarot cards. Full rules in [references/almanac.md](skills/quality-tea-leaves/references/almanac.md). Pre-rendered pages in [`docs/almanac/`](docs/almanac/almanac.md).
+
 ## Where the evidence comes from
 
 **Agents gather. Rules decide. A human approves.** Run as a skill, the agent pulls raw records through its connectors (GitHub, [mabl](https://www.mabl.com), [Jira](https://www.atlassian.com/software/jira), [Sentry](https://sentry.io), [Honeycomb](https://www.honeycomb.io) and others) into a documented data contract, with provenance for every file. It never computes a number or picks a card: the offline engine does. A contract checker sets aside malformed agent output, and the cards that needed it cloud with a reason. The comment's footer shows which system and query every number came from. Details: [gathering.md](skills/quality-tea-leaves/references/gathering.md).
@@ -122,6 +143,8 @@ Rules, thresholds and confidence tiers: [card-rules.md](skills/quality-tea-leave
 - **Deterministic, not random.** Same data, same reading. That makes it testable and trustworthy, and it is a deliberate contrast with how most "AI insights" behave.
 - **Systems, never people.** Pull request authors exist in the data; the reading never prints them, and a test enforces it.
 - **Read-only, ends at a human.** Every reading is marked draft, pending human review. The skill cannot change CI, tickets, alerts or code.
+- **Graded by reality.** The Almanac scores every card against what actually happened. Misses are judged harsher than false alarms, because a storm nobody warned about costs more than one that never came.
+- **The AI proposes, the rules decide, a human promotes.** The proposer never sees the holdout weeks. The deck is never overwritten; a promotion writes a new version and a signed line in the ledger.
 - **Advisory on PRs, by design.** The comment never fails a check or blocks a merge. The one write is a single comment with a scoped token.
 - **Safe on fork PRs.** Forks get a read-only token, so their reading goes to the workflow summary. It never uses `pull_request_target`, which would run untrusted PR code with write access.
 
@@ -140,7 +163,7 @@ python -m unittest discover -s tests -v
 python scripts/validate.py
 ```
 
-The tests cover PR mode, the comment (marker, provenance, no author, size limit), the data contract checker, the Action's collector and poster logic, every card's state on the demo data, the spread, clouding on missing sources, thin samples and stale exports, determinism, confidence tiers, that no person is ever named, that the HTML works offline, and that the scripts make no network calls.
+The tests cover the Almanac's grading rules (hits, false alarms, misses charged to the reading on watch, clouded and pending weeks), verdicts, the holdout staying hidden from proposers, every retune guard, budget, stale proposals, the ledger's hash chain and tamper detection, human-only promotion, PR mode, the comment (marker, provenance, no author, size limit), the data contract checker, the Action's collector and poster logic, every card's state on the demo data, the spread, clouding on missing sources, thin samples and stale exports, determinism, confidence tiers, that no person is ever named, that the HTML works offline, and that the scripts make no network calls.
 
 ## Install
 
@@ -151,16 +174,18 @@ The tests cover PR mode, the comment (marker, provenance, no author, size limit)
 | `agents/quality-tea-leaves.md` | Copy into `.claude/agents/` to run it as a Claude Code agent |
 | `j-m-o/quality-tea-leaves@v1` | GitHub Action for PR comments (see `examples/tea-leaves-pr.yml`) |
 
-Build with `python scripts/build.py`. Regenerate the demo data with `python scripts/make_demo.py`.
+Build with `python scripts/build.py`. Regenerate the demo data with `python scripts/make_demo.py` and the Almanac history with `python scripts/make_almanac_demo.py`.
 
 ## Roadmap
 
 | Version | Scope |
 | --- | --- |
 | v1.0 | 10 cards, three-card spread, SVG line-art cards, HTML and Markdown readings |
-| **v1.1** (this release) | PR mode, one advisory PR comment, GitHub Action, connector gathering guide, data contract checker, provenance |
-| v1.2 | The remaining 12 Major Arcana, including The Lovers (broken contracts) and The Devil (silenced alerts) |
-| v1.3 | Richer illustrated card art beyond generated line art |
+| v1.1 | PR mode, one advisory PR comment, GitHub Action, connector gathering guide, data contract checker, provenance |
+| **v1.2** (this release) | The Almanac: readings graded against real outcomes, verdicts per card, and a retune loop with guarded proposals, a hash-chained ledger and human promotion |
+| v1.3 | The Almanac tunes sample sizes and windows, not just thresholds; a scheduled weekly record-and-grade workflow |
+| v1.4 | The remaining 12 Major Arcana, including The Lovers (broken contracts) and The Devil (silenced alerts) |
+| v1.5 | Richer illustrated card art beyond generated line art |
 | v2.0 | Minor Arcana: four suits as quality domains (Swords testing, Wands delivery, Cups customer and requirements, Pentacles operations), adding latency p95/p99 regressions, accessibility and security testing |
 | Later | Tea Leaves Radio: each card drawn plays its own motif, and the reading becomes a soundtrack |
 
@@ -172,8 +197,8 @@ Build with `python scripts/build.py`. Regenerate the demo data with `python scri
 | [Release Readiness Council](https://github.com/j-m-o/release-readiness-council) | Orchestration |
 | [Control-Plane Tripwire](https://github.com/j-m-o/control-plane-tripwire) | Agent |
 | [Flaky Test Investigator](https://github.com/j-m-o/flaky-test-investigator) | Subagent (its output feeds The Flaky Tower) |
-| [AI Assurance Loop](https://github.com/j-m-o/ai-assurance-loop) | Loop engineering |
-| **Quality Tea Leaves** | Creative: evidence-backed storytelling |
+| [AI Assurance Loop](https://github.com/j-m-o/ai-assurance-loop) | Loop engineering (its guards judge the Almanac's proposals) |
+| **Quality Tea Leaves** | Creative: evidence-backed storytelling that grades itself |
 
 ## Business value
 
@@ -181,6 +206,6 @@ Quality risk that people remember and act on, with every claim traceable to data
 
 ## Limits
 
-Reference implementation with fictional data. Thresholds are reasonable defaults, not industry standards; tune them in `assets/deck.json`. A quiet card means nothing crossed a threshold in the data provided, not that the area is healthy. The reading is only as good as the exports behind it.
+Reference implementation with fictional data. Thresholds are reasonable defaults, not industry standards; tune them with the Almanac or by hand in `assets/deck.json`. The Almanac is only as honest as its outcome tagging, and 26 weeks shows patterns, not certainty. A quiet card means nothing crossed a threshold in the data provided, not that the area is healthy. The reading is only as good as the exports behind it.
 
 See [NOTICE.md](NOTICE.md) for authorship and reuse terms.
